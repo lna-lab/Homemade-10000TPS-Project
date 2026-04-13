@@ -1,0 +1,41 @@
+{
+  "model": "MiniMax-M2.7 (456B MoE, 256 experts, 8 active/token)",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96GB, SM120)",
+  "framework": "vLLM 0.19.0",
+  "date": "2026-04-13",
+  "quantizations": {
+    "fp8": {
+      "size_gb": 229,
+      "memory_per_gpu_gb": 62.75,
+      "config": "TP=4, 4 GPUs, CUDA graph PIECEWISE"
+    },
+    "nvfp4": {
+      "size_gb": 126,
+      "memory_per_gpu_gb": 31.48,
+      "config_tp4": "TP=4, 4 GPUs, CUDA graph PIECEWISE",
+      "config_dp2": "TP=2 DP=2, 4 GPUs, CUDA graph PIECEWISE",
+      "config_dp3": "TP=2 DP=3, 6 GPUs, CUDA graph PIECEWISE, max-num-seqs=384"
+    }
+  },
+  "benchmarks": {
+    "fp8_tp4_4gpu": {
+      "c1": 116, "c4": 328, "c8": 536, "c16": 850,
+      "c32": 1406, "c64": 2126, "c128": 2096
+    },
+    "nvfp4_tp4_4gpu": {
+      "c1": 104, "c4": 315, "c8": 543, "c16": 892,
+      "c32": 1635, "c64": 2472, "c128": 2496
+    },
+    "nvfp4_dp2_4gpu": {
+      "c1": 85, "c4": 292, "c8": 518, "c16": 843,
+      "c32": 1441, "c64": 2222, "c128": 3995
+    },
+    "nvfp4_dp3_6gpu": {
+      "c1": 84, "c4": 283, "c8": 485, "c16": 799,
+      "c32": 1312, "c64": 2406, "c128": 3963,
+      "c192": 5377, "c256": 6305, "c384": 7859,
+      "c512": 9020, "c640": 10217, "c768": 11054,
+      "c896": 11401, "c1024": 11042
+    }
+  }
+}
